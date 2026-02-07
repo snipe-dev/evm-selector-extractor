@@ -1,0 +1,58 @@
+{
+  "name": "evm-selector-extractor",
+  "version": "0.1.0",
+  "description": "Lightweight Ethereum Virtual Machine (EVM) bytecode selector extractor (Node + Browser, zero dependencies)",
+  "author": "snipe-dev",
+  "license": "MIT",
+
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/snipe-dev/evm-selector-extractor.git"
+  },
+  "homepage": "https://github.com/snipe-dev/evm-selector-extractor#readme",
+  "bugs": {
+    "url": "https://github.com/snipe-dev/evm-selector-extractor/issues"
+  },
+
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "types": "./dist/types/index.d.ts"
+    }
+  },
+
+  "files": [
+    "dist"
+  ],
+
+  "scripts": {
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build": "npm run build:esm && npm run build:cjs",
+    "prepublishOnly": "npm run build"
+  },
+
+  "keywords": [
+    "ethereum",
+    "evm",
+    "bytecode",
+    "selector",
+    "solidity",
+    "push4",
+    "typescript",
+    "decompiler"
+  ],
+
+  "engines": {
+    "node": ">=16"
+  },
+
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
